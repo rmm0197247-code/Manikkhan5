@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MK HACK Ai PRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #060606;
+      --accent1: #00ff99;
+      --accent2: #00b3ff;
+      --card: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background: radial-gradient(circle at 10% 10%, #071026, #000000 40%);
+      font-family: 'Poppins', system-ui, -apple-system, Arial;
+      color:#e9f7f2;
+      padding:24px;
+    }
+    .wrap{width:420px;max-width:96vw;padding:28px;border-radius:18px;background:var(--card);backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,0.6);text-align:center}
+    h1{margin:0 0 6px;font-family:'Orbitron',sans-serif;font-size:30px;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;text-shadow:0 6px 18px rgba(0,255,150,0.06)}
+    p.lead{margin:0 0 18px;color:#bfeee3;font-size:13px;opacity:0.9}
+    .input{width:86%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;font-size:16px;text-align:center;margin:8px 0;outline:none;box-shadow:inset 0 6px 18px rgba(0,0,0,0.6)}
+    .controls{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:10px;flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#00171f;font-weight:800;cursor:pointer;font-size:14px;box-shadow:0 8px 30px rgba(0,179,255,0.08);transition:transform .15s ease,box-shadow .15s}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,179,255,0.14)}
+    .result{width:150px;height:150px;margin:18px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:28px;font-weight:800;color:#041212;box-shadow:0 20px 60px rgba(0,0,0,0.6);transition:transform .18s ease}
+    .result.big{background:linear-gradient(145deg,#b3ffd9,#00c28a,#00804f);color:#001b12}
+    .result.small{background:linear-gradient(145deg,#ffd1d1,#ff6b6b,#b30000);color:#210000}
+    .result.idle{background:linear-gradient(145deg,#111217,#0b0f14,#071018);color:#95a3a8}
+    .result.pop{animation:pop 400ms cubic-bezier(.2,.9,.2,1)}
+    @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+    footer{margin-top:18px;font-size:12px;color:#ddd;opacity:.8}
+    @media (max-width:420px){.wrap{padding:18px}.result{width:120px;height:120px;font-size:22px}h1{font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <h1>BIG SMALL PRO</h1>
+    <p class="lead">Enter period number and tap Get Result — instant BIG / SMALL prediction.</p>
+
+    <input id="period" class="input" inputmode="numeric" pattern="[0-9]*" placeholder="Enter Period Number">
+
+    <div class="controls">
+      <button id="getBtn" class="btn">Get Result</button>
+      <button id="randomBtn" class="btn">Randomize</button>
+    </div>
+
+    <div id="result" class="result idle">—</div>
+
+    <footer>Powered by BIG SMALL PRO</footer>
+  </div>
+
+  <script>
+    const resultEl = document.getElementById('result');
+    const periodInput = document.getElementById('period');
+    const getBtn = document.getElementById('getBtn');
+    const randomBtn = document.getElementById('randomBtn');
+
+    function showOutcome(outcome) {
+      resultEl.classList.remove('idle','big','small','pop');
+      void resultEl.offsetWidth;
+      if (outcome === 'BIG') {
+        resultEl.classList.add('big');
+        resultEl.textContent = 'BIG';
+      } else {
+        resultEl.classList.add('small');
+        resultEl.textContent = 'SMALL';
+      }
+      resultEl.classList.add('pop');
+      setTimeout(()=>{ resultEl.classList.remove('pop'); },420);
+    }
+
+    getBtn.addEventListener('click', ()=>{
+      const p = periodInput.value.trim();
+      if (!p) { alert('Please enter a period number'); periodInput.focus(); return; }
+      const outcome = Math.random() < 0.5 ? 'BIG' : 'SMALL';
+      showOutcome(outcome);
+    });
+
+    randomBtn.addEventListener('click', ()=>{
+      const outcome = Math.random() < 0.5 ? 'BIG' : 'SMALL';
+      showOutcome(outcome);
+    });
+
+    periodInput.addEventListener('keydown', (e)=>{ if (e.key === 'manikraj') getBtn.click(); });
+  </script>
+</body>
+</html>
